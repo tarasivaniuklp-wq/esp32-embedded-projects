@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Taras maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp1", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "green_led", "top": 80, "left": 230, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 130, "left": 150, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-led", "id": "blue_led", "top": 40, "left": 230, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 95, "left": 150, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-led", "id": "red_led", "top": 0, "left": 230, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 50, "left": 150, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 160, "left": 215, "attrs": { "color": "red", "label": "Change mod" } },
+    
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -70, "left": -230, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -120, "left": -100, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp1:GND.1", "r3:1", "black", [ "v0" ] ],
+    [ "r3:2", "red_led:C", "black", [ "v0" ] ],
+    [ "esp1:D19", "red_led:A", "red", [ "v0" ] ],
+
+    [ "esp1:GND.1", "r2:1", "black", [ "v0" ] ],
+    [ "r2:2", "blue_led:C", "black", [ "v0" ] ],
+    [ "esp1:D18", "blue_led:A", "blue", [ "v0" ] ],
+
+    [ "esp1:GND.1", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "green_led:C", "black", [ "v0" ] ],
+    [ "esp1:D4", "green_led:A", "green", [ "v0" ] ],
+
+    [ "esp1:D2", "btn1:1.l", "orange", [ "v0" ] ],
+    [ "esp1:GND.1", "btn1:2.l", "black", [ "v0" ] ],
+
+    [ "pir1:GND", "esp1:GND.2", "black", [ "v0" ] ],
+    [ "pir1:VCC", "esp1:3V3", "red", [ "v0" ] ],
+    [ "pir1:OUT", "esp1:D21", "purple", [ "v0" ] ],
+
+    [ "bz1:1", "esp1:GND.2", "black", [ "v0" ] ],
+    [ "bz1:2", "esp1:D5", "yellow", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

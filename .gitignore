@@ -1,0 +1,19 @@
+# PlatformIO & ESP-IDF build artifacts
+.pio/
+build/
+*.bin
+*.elf
+*.map
+
+# Generated SDK configs
+sdkconfig
+sdkconfig.old
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+creditents.h
+*.code-workspace

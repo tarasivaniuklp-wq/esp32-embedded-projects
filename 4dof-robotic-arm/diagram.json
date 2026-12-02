@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Taras",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_base", "top": -150, "left": -200, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_shoulder", "top": -150, "left": -50, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_elbow", "top": -150, "left": 100, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo_claw", "top": -150, "left": 250, "attrs": {} },
+    { "type": "wokwi-analog-joystick", "id": "joy_left", "top": 200, "left": -150, "attrs": {} },
+    { "type": "wokwi-analog-joystick", "id": "joy_right", "top": 200, "left": 150, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:3V3", "joy_left:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "joy_left:GND", "black", [ "v0" ] ],
+    [ "esp:32", "joy_left:HORZ", "green", [ "v0" ] ],
+    [ "esp:33", "joy_left:VERT", "blue", [ "v0" ] ],
+    
+    [ "esp:3V3", "joy_right:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "joy_right:GND", "black", [ "v0" ] ],
+    [ "esp:34", "joy_right:HORZ", "green", [ "v0" ] ],
+    [ "esp:35", "joy_right:VERT", "blue", [ "v0" ] ],
+
+    [ "esp:5V", "servo_base:V+", "red", [ "v0" ] ],
+    [ "esp:GND.1", "servo_base:GND", "black", [ "v0" ] ],
+    [ "esp:18", "servo_base:PWM", "orange", [ "v0" ] ],
+
+    [ "esp:5V", "servo_shoulder:V+", "red", [ "v0" ] ],
+    [ "esp:GND.1", "servo_shoulder:GND", "black", [ "v0" ] ],
+    [ "esp:19", "servo_shoulder:PWM", "orange", [ "v0" ] ],
+
+    [ "esp:5V", "servo_elbow:V+", "red", [ "v0" ] ],
+    [ "esp:GND.1", "servo_elbow:GND", "black", [ "v0" ] ],
+    [ "esp:21", "servo_elbow:PWM", "orange", [ "v0" ] ],
+
+    [ "esp:5V", "servo_claw:V+", "red", [ "v0" ] ],
+    [ "esp:GND.1", "servo_claw:GND", "black", [ "v0" ] ],
+    [ "esp:22", "servo_claw:PWM", "orange", [ "v0" ] ]
+  ]
+}

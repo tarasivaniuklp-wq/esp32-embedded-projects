@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Taras",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -90, "left": 153, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 100, "left": 150, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led1", "top": 100, "left": -80, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 160, "left": -40, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp32:GND.1", "oled1:GND", "black", [ "v0" ] ],
+    [ "esp32:3V3", "oled1:VCC", "red", [ "v0" ] ],
+    [ "esp32:D22", "oled1:SCL", "green", [ "v0" ] ],
+    [ "esp32:D21", "oled1:SDA", "blue", [ "v0" ] ],
+    [ "btn1:1.a", "esp32:D4", "orange", [ "h0" ] ],
+    [ "btn1:2.a", "esp32:GND.2", "black", [ "h0" ] ],
+    [ "esp32:D5", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "esp32:GND.1", "black", [ "v0" ] ]
+  ]
+}
